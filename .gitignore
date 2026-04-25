@@ -223,3 +223,4 @@ pyrightconfig.json
 python-agent/logs/
 python-agent/points.json
 go-optimizer/optimizer-service
+.obsidian
