@@ -1,0 +1,9 @@
+[
+  {"id": "0", "name": "Start", "lat": 55.75, "lon": 37.61},
+  {"id": "1", "name": "Point1", "lat": 55.95, "lon": 37.61},
+  {"id": "2", "name": "Point2", "lat": 55.55, "lon": 37.61},
+  {"id": "3", "name": "Point3", "lat": 55.75, "lon": 37.81},
+  {"id": "4", "name": "Point4", "lat": 55.75, "lon": 37.41},
+  {"id": "5", "name": "Point5", "lat": 55.90, "lon": 37.80},
+  {"id": "6", "name": "Point6", "lat": 55.60, "lon": 37.40}
+]
