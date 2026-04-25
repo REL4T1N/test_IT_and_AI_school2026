@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  go-optimizer:
+    build: ./go-optimizer
+    ports:
+      - "8080:8080"
+    networks:
+      - ai-network
+
+  ollama:
+    image: ollama/ollama
+    container_name: ollama
+    volumes:
+      # ТВОЙ ПУТЬ С ХОСТА
+      - /usr/share/ollama/.ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+    networks:
+      - ai-network
+
+  python-agent:
+    build: ./python-agent
+    volumes:
+      - .:/app
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - OPTIMIZER_URL=http://go-optimizer:8080
+      - DOCKER_MODE=true
+    networks:
+      - ai-network
+    depends_on:
+      - go-optimizer
+      - ollama
+    stdin_open: true
+    tty: true
+
+networks:
+  ai-network:
+    driver: bridge
